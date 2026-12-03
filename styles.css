@@ -2733,14 +2733,14 @@ img {
   min-height:0;
   display:block;
   object-fit:contain;
-  transform:translate(-50%,-50%) scale(1.36);
+  transform:translate(-50%,-50%);
 }
 
 @media(max-width:860px){
   .reign-partner-feature{aspect-ratio:auto;margin-top:26px}
   .reign-partner-copy{position:relative;inset:auto;width:100%;min-height:0;padding:32px 24px}
   .reign-partner-media{position:relative;inset:auto;aspect-ratio:1920/680}
-  .reign-partner-media video{position:absolute;width:100%;height:auto;min-height:0;aspect-ratio:auto;object-fit:contain;transform:translate(-50%,-50%) scale(1.36)}
+  .reign-partner-media video{position:absolute;width:100%;height:auto;min-height:0;aspect-ratio:auto;object-fit:contain;transform:translate(-50%,-50%)}
   .reign-partner-media::before{background:linear-gradient(180deg,#100910 0%,transparent 22%)}
 }
 
