@@ -38,7 +38,7 @@ if (shopDropPopup) {
   shopDropPopup.querySelector("[data-open-shop-drop]").addEventListener("click", () => {
     document.documentElement.classList.remove("shop-drop-popup-open");
     if (typeof window.gtag === "function") {
-      window.gtag("event", "shop_drop_popup_click", { destination: "/drop" });
+      window.gtag("event", "shop_drop_popup_click", { destination: "/preview-drop-7f3a9c" });
     }
   });
 }
