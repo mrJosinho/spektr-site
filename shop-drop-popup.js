@@ -12,6 +12,34 @@ if (shopDropPopup) {
   }, 450);
 
   const deadline = new Date(shopDropPopup.dataset.dropDeadline);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const rollCounter = (counter, value) => {
+    const nextValue = String(value).padStart(2, "0");
+    const currentValue = counter.dataset.value;
+
+    if (currentValue === nextValue) return;
+
+    counter.dataset.value = nextValue;
+
+    if (!currentValue || reduceMotion) {
+      counter.innerHTML = `<span class="timer-roll-value">${nextValue}</span>`;
+      return;
+    }
+
+    counter.classList.remove("is-rolling");
+    counter.innerHTML = `<span class="timer-roll-old">${currentValue}</span><span class="timer-roll-new">${nextValue}</span>`;
+    void counter.offsetWidth;
+    counter.classList.add("is-rolling");
+
+    window.setTimeout(() => {
+      if (counter.dataset.value === nextValue) {
+        counter.classList.remove("is-rolling");
+        counter.innerHTML = `<span class="timer-roll-value">${nextValue}</span>`;
+      }
+    }, 560);
+  };
+
   const renderTimer = () => {
     const remaining = Math.max(0, deadline.getTime() - Date.now());
     const values = {
@@ -21,7 +49,7 @@ if (shopDropPopup) {
       seconds: Math.floor((remaining / 1000) % 60)
     };
     Object.entries(values).forEach(([unit, value]) => {
-      shopDropPopup.querySelector(`[data-popup-${unit}]`).textContent = String(value).padStart(2, "0");
+      rollCounter(shopDropPopup.querySelector(`[data-popup-${unit}]`), value);
     });
   };
   renderTimer();
