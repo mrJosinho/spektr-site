@@ -1,3 +1,46 @@
+// Keep the physical .html files for GitHub Pages while exposing clean URLs.
+// Local previews retain their .html paths so simple development servers keep working.
+const isLocalPreview = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+if (!isLocalPreview) {
+  const currentUrl = new URL(window.location.href);
+  let cleanPath = currentUrl.pathname;
+
+  if (cleanPath.endsWith("/index.html")) {
+    cleanPath = cleanPath.slice(0, -"index.html".length);
+  } else if (cleanPath.endsWith(".html")) {
+    cleanPath = cleanPath.slice(0, -".html".length);
+  }
+
+  if (cleanPath !== currentUrl.pathname) {
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${cleanPath}${currentUrl.search}${currentUrl.hash}`
+    );
+  }
+
+  document.querySelectorAll("a[href]").forEach((link) => {
+    const rawHref = link.getAttribute("href");
+
+    if (!rawHref || rawHref.startsWith("#")) {
+      return;
+    }
+
+    const targetUrl = new URL(rawHref, window.location.href);
+
+    if (targetUrl.origin !== window.location.origin || !targetUrl.pathname.endsWith(".html")) {
+      return;
+    }
+
+    targetUrl.pathname = targetUrl.pathname.endsWith("/index.html")
+      ? targetUrl.pathname.slice(0, -"index.html".length)
+      : targetUrl.pathname.slice(0, -".html".length);
+
+    link.setAttribute("href", `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`);
+  });
+}
+
 const body = document.body;
 const siteHeader = document.querySelector(".site-header");
 const menuToggle = document.querySelector(".menu-toggle");
